@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empty Space Utilization System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero-actions">
+      <button class="primary" id="listSpace">List your space</button>
+      <button id="themeToggle">Light mode</button>
+    </div>
+    <h1>Empty Space Utilization System</h1>
+    <p>Find parking, storage and rooftops you can rent, or earn from space you are not using.</p>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Space statistics">
+      <div class="stat"><strong id="totalCount">4</strong><span>Total spaces</span></div>
+      <div class="stat"><strong id="freeCount">3</strong><span>Free today</span></div>
+      <div class="stat"><strong id="bookingCount">1</strong><span>Bookings</span></div>
+      <div class="stat"><strong id="usageCount">25%</strong><span>In use today</span></div>
+    </section>
+
+    <section class="filters">
+      <input id="search" type="search" placeholder="Search by name or location" aria-label="Search by name or location">
+      <select id="typeFilter" aria-label="Filter by type">
+        <option value="all">All types</option>
+        <option value="Storage">Storage</option>
+        <option value="Rooftop">Rooftop</option>
+        <option value="Parking">Parking</option>
+      </select>
+      <select id="sortFilter" aria-label="Sort spaces">
+        <option value="newest">Sort: newest</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+      <button id="savedOnly">♡ Saved only</button>
+    </section>
+
+    <section class="cards" id="spaceCards" aria-live="polite"></section>
+  </main>
+
+
+  <!-- List Your Space Popup -->
+  <div class="overlay" id="listingOverlay">
+    <div class="modal listing-modal">
+      <h2>List your space</h2>
+      <form id="listingForm">
+        <input type="text" id="spaceName" placeholder="Space name" required>
+        <input type="text" id="spaceLocation" placeholder="Location" required>
+        <select id="spaceType" required>
+          <option value="Storage">Storage</option>
+          <option value="Rooftop">Rooftop</option>
+          <option value="Parking">Parking</option>
+        </select>
+        <input type="number" id="spaceArea" placeholder="Area in sq ft" min="1" required>
+        <input type="number" id="spacePrice" placeholder="Price" min="1" required>
+        <select id="priceUnit">
+          <option value="per day">per day</option>
+          <option value="per month" selected>per month</option>
+          <option value="per year">per year</option>
+        </select>
+        <p class="modal-message" id="listingMessage">
+          Fill every field with a value above zero.
+        </p>
+        <div class="modal-actions">
+          <button class="primary" type="submit">
+            Publish listing
+          </button>
+          <button type="button" id="closeListing">
+            Close
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="overlay" id="bookingOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Book space</h2>
+      <label for="fromDate">From</label>
+      <input type="date" id="fromDate">
+      <label for="toDate">To</label>
+      <input type="date" id="toDate">
+      <p class="modal-message" id="bookingMessage">Choose your booking dates.</p>
+      <div class="modal-actions">
+        <button class="primary" id="confirmBooking">Confirm booking</button>
+        <button id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Booking confirmed</div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
